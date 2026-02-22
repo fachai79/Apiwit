@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิทยาลัยพณิชยการบางนา</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background:linear-gradient(135deg,#e6f0ff,#f9fbff);
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#003366,#0055aa);
+    color:white;
+    padding:25px;
+    text-align:center;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:15px;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+nav button{
+    border:none;
+    background:#f0f4ff;
+    padding:8px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav button:hover{
+    background:#0055aa;
+    color:white;
+}
+
+/* SECTION */
+.section{
+    display:none;
+    padding:60px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.active{
+    display:block;
+}
+
+/* CARD FRAME */
+.card-frame{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* ผู้บริหาร */
+.profile-main{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.profile-main img{
+    width:260px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile-main img:hover{
+    transform:scale(1.05);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:40px;
+    text-align:center;
+}
+
+.card img{
+    width:200px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card img:hover{
+    transform:scale(1.08);
+}
+
+.name{
+    margin-top:15px;
+    font-weight:600;
+    color:#003366;
+}
+
+.position{
+    font-size:14px;
+    color:#555;
+}
+
+/* สาขาวิชา */
+.department-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.department{
+    background:linear-gradient(135deg,#f0f6ff,#ffffff);
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    text-align:center;
+    font-weight:500;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    font-size:14px;
+    background:#003366;
+    color:white;
+    margin-top:60px;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    top:0;
+    left:0;
+}
+
+.modal img{
+    display:block;
+    max-width:80%;
+    max-height:80%;
+    margin:5% auto;
+    border-radius:15px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:40px;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>วิทยาลัยพณิชยการบางนา</header>
+
+<nav>
+<button onclick="showPage('home')">หน้าแรก</button>
+<button onclick="showPage('executives')">ผู้บริหาร</button>
+<button onclick="showPage('personnel')">บุคลากร</button>
+<button onclick="showPage('students')">นักเรียน</button>
+<button onclick="showPage('departments')">สาขาวิชา</button>
+</nav>
+
+<!-- หน้าแรก -->
+<div id="home" class="section active">
+<div class="card-frame">
+<h2>ยินดีต้อนรับ</h2>
+<br>
+<p>วิทยาลัยพณิชยการบางนา มุ่งพัฒนาผู้เรียนให้มีคุณภาพ มีคุณธรรม และมีทักษะวิชาชีพที่ตรงกับความต้องการของตลาดแรงงาน</p>
+</div>
+</div>
+
+<!-- ผู้บริหาร -->
+<div id="executives" class="section">
+<div class="card-frame">
+<h2>ผู้บริหาร</h2>
+<br>
+
+<div class="profile-main">
+<img src="https://www.bncc.ac.th/web/wp-content/uploads/2023/10/3730100724921-201x300.jpg" onclick="openModal(this.src)">
+<div class="name">นางสาวรุ่งนภา ปิยะเนตร</div>
+<div class="position">ผู้อำนวยการวิทยาลัยพณิชยการบางนา</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://www.bncc.ac.th/web/wp-content/uploads/2023/11/56600_23110220204929-236x300.jpeg" onclick="openModal(this.src)">
+<div class="name">นางสาวรัตติยา วานิชกลาง</div>
+<div class="position">รองผู้อำนวยการ ฝ่ายบริหารทรัพยากร</div>
+</div>
+
+<div class="card">
+<img src="https://www.bncc.ac.th/web/wp-content/uploads/2023/11/56600_23110220205039-236x300.jpeg" onclick="openModal(this.src)">
+<div class="name">นางสาวสุจิตรา เกิดผล</div>
+<div class="position">รองผู้อำนวยการ ฝ่ายแผนงานและความร่วมมือ</div>
+</div>
+
+<div class="card">
+<img src="https://www.bncc.ac.th/web/wp-content/uploads/2023/11/aemon-1-204x300.jpg" onclick="openModal(this.src)">
+<div class="name">นางสาวเอมอร  อุปชีวะ</div>
+<div class="position">รองผู้อำนวยการ ฝ่ายพัฒนากิจการนักเรียนนักศึกษา</div>
+</div>
+
+<div class="card">
+<img src="https://www.bncc.ac.th/web/wp-content/uploads/2023/11/urachar-1-204x300.jpg" onclick="openModal(this.src)">
+<div class="name">นางสาวอุรชา สารสรรค์</div>
+<div class="position">รองผู้อำนวยการ ฝ่ายวิชาการ</div>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- บุคลากร -->
+<div id="personnel" class="section">
+<div class="card-frame">
+
+<h2 style="text-align:center; color:#003366; margin-bottom:10px;">
+บุคลากรทั้งหมด <span style="color:#0055aa;">4 คน</span>
+</h2>
+
+<!-- หมวดหมู่ -->
+<div class="category-bar">
+<button onclick="filterStaff('all')" class="active-btn">ทั้งหมด</button>
+<button onclick="filterStaff('accounting')">การบัญชี</button>
+<button onclick="filterStaff('marketing')">การตลาด</button>
+<button onclick="filterStaff('it')">เทคโนโลยีสารสนเทศ</button>
+<button onclick="filterStaff('admin')">งานบริหาร</button>
+</div>
+
+<!-- รายชื่อ -->
+<div class="staff-grid">
+
+<div class="staff-card" data-dept="accounting">
+<img src="https://rms.bncc.ac.th/files/importpic/5801100025255.jpg" onclick="openModal(this.src)">
+<h3>นายสมโชค ราชบุรี</h3>
+<p>หัวหน้าสาขาการบัญชี</p>
+<span class="tag">การบัญชี</span>
+</div>
+
+<div class="staff-card" data-dept="marketing">
+<img src="https://rms.bncc.ac.th/files/56600_23110323233116.jpeg" onclick="openModal(this.src)">
+<h3>นางสาวปราชญา สุขวิเศษ</h3>
+<p>หัวหน้าสาขาการตลาด</p>
+<span class="tag">การตลาด</span>
+</div>
+
+<div class="staff-card" data-dept="it">
+<img src="https://rms.bncc.ac.th/files/importpic/3500900233486.jpg" onclick="openModal(this.src)">
+<h3>นายพรชัย ตุ่นแก้ว</h3>
+<p>หัวหน้าสาขาเทคโนโลยีสารสนเทศ</p>
+<span class="tag">เทคโนโลยีสารสนเทศ</span>
+</div>
+
+<div class="staff-card" data-dept="admin">
+<img src="https://rms.bncc.ac.th/files/56600_23110220205228.jpeg" onclick="openModal(this.src)">
+<h3>นางสาวพัฒน์นรี ถาวรทวีพัฒน์</h3>
+<p>หัวหน้าสาขาวิชาภาษาต่างประเทศ </p>
+<span class="tag">ภาษาต่างประเทศ</span>
+</div>
+
+</div>
+</div>
+</div>
+
+<style>
+.category-bar{
+text-align:center;
+margin:25px 0;
+}
+
+.category-bar button{
+border:none;
+background:#e6f0ff;
+padding:8px 18px;
+margin:5px;
+border-radius:20px;
+cursor:pointer;
+font-weight:500;
+transition:0.3s;
+}
+
+.category-bar button:hover,
+.active-btn{
+background:#0055aa;
+color:white;
+}
+
+.staff-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:30px;
+}
+
+.staff-card{
+background:#f9fbff;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.staff-card:hover{
+transform:translateY(-5px);
+}
+
+.staff-card img{
+width:180px;
+border-radius:12px;
+cursor:pointer;
+margin-bottom:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.staff-card h3{
+font-size:16px;
+color:#003366;
+margin-bottom:5px;
+}
+
+.staff-card p{
+font-size:14px;
+color:#555;
+margin-bottom:10px;
+}
+
+.tag{
+display:inline-block;
+padding:5px 12px;
+background:#e6f0ff;
+color:#003366;
+border-radius:15px;
+font-size:13px;
+}
+</style>
+
+<script>
+function filterStaff(dept){
+let cards = document.querySelectorAll(".staff-card");
+let buttons = document.querySelectorAll(".category-bar button");
+
+buttons.forEach(btn=>btn.classList.remove("active-btn"));
+event.target.classList.add("active-btn");
+
+cards.forEach(card=>{
+if(dept === "all"){
+card.style.display="block";
+}else{
+card.style.display = card.dataset.dept === dept ? "block" : "none";
+}
+});
+}
+</script>
+
+<!-- นักเรียน -->
+<div id="students" class="section">
+<div class="card-frame">
+<h2 style="text-align:center; color:#003366; margin-bottom:40px;">
+ข้อมูลนักเรียน
+</h2>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+text-align:center;
+">
+
+<div style="
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+padding:35px;
+border-radius:15px;
+color:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+">
+<h3 style="margin-bottom:15px;">ระดับ ปวส.</h3>
+<p style="font-size:38px; font-weight:bold;">1,578 คน</p>
+</div>
+
+<div style="
+background:linear-gradient(135deg,#43e97b,#38f9d7);
+padding:35px;
+border-radius:15px;
+color:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+">
+<h3 style="margin-bottom:15px;">ระดับ ปวส. (ภาคพิเศษ)</h3>
+<p style="font-size:38px; font-weight:bold;">525 คน</p>
+</div>
+
+</div>
+
+<div style="
+margin-top:40px;
+padding:25px;
+background:#f0f6ff;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+">
+<p style="font-size:18px;">
+รวมจำนวนนักเรียนทั้งหมด <strong>2,103 คน</strong>
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- สาขาวิชา -->
+<div id="departments" class="section">
+<div class="card-frame">
+<h2>สาขาวิชา</h2>
+
+<div class="department-list">
+<div class="department">สาขาการบัญชี</div>
+<div class="department">สาขาคอมพิวเตอร์ธุรกิจ</div>
+<div class="department">สาขาการตลาด</div>
+<div class="department">สาขาการจัดการสำนักงาน</div>
+<div class="department">สาขาเทคโนโลยีสารสนเทศ</div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<span class="close" onclick="closeModal()">&times;</span>
+<img id="modalImg">
+</div>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll(".section").forEach(sec=>{
+        sec.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+}
+
+function openModal(src){
+    document.getElementById("modal").style.display="block";
+    document.getElementById("modalImg").src=src;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+window.onclick = function(event){
+    if(event.target == document.getElementById("modal")){
+        closeModal();
+    }
+}
+</script>
+
+</body>
+</html>
